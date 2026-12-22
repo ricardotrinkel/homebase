@@ -9,7 +9,7 @@ Não faz parte do app Homebase: só mora no mesmo repositório, e o `.verceligno
 1. Baixe o repositório (**Code → Download ZIP**) e descompacte. Deixe a pasta `extensao-escalas` num lugar fixo: se ela sair de lá, a extensão para.
 2. Abra `chrome://extensions` e ligue o **Modo do desenvolvedor**, no canto superior direito.
 3. Clique em **Carregar sem compactação** e escolha a pasta `extensao-escalas`.
-4. Em **Detalhes** da extensão, ligue **Permitir acesso a URLs de arquivo**. É isso que põe os botões dentro do painel offline.
+4. Abra o painel offline no Chrome. Se os botões novos não aparecerem ao lado de "Limpar filtros", ligue **Permitir acesso a URLs de arquivo** em **Detalhes** da extensão. O Chrome costuma já deixar esse acesso ligado.
 
 Se o passo 2 ou 3 estiver bloqueado, a política da empresa não permite extensões próprias; peça a liberação ao TI. Para atualizar a versão, troque os arquivos da pasta e clique em recarregar em `chrome://extensions`.
 
