@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escalas de embarque</title>
+<link rel="icon" href="icones/48.png">
+<link rel="stylesheet" href="tela.css">
+</head>
+<body>
+<main>
+  <header class="cartao topo">
+    <h1>Escalas de embarque</h1>
+    <p id="resumo" role="status">Carregando…</p>
+  </header>
+
+  <section class="cartao" aria-labelledby="t-sites">
+    <div class="linha">
+      <h2 id="t-sites">Sites</h2>
+      <div class="botoes">
+        <button id="atualizar" class="principal" type="button">Atualizar escalas</button>
+        <button id="testar" type="button">Testar conexão</button>
+      </div>
+    </div>
+    <p class="nota">Ao atualizar, uma janela abre os sites um a um e fecha sozinha. O teste de conexão só pergunta se cada site responde.</p>
+    <div class="rolagem"><table>
+      <thead><tr><th>Fonte</th><th>Última leitura</th><th>Última leitura boa</th><th class="n">Escalas</th><th class="n">Com gate</th><th>Conexão</th></tr></thead>
+      <tbody id="fontes"></tbody>
+    </table></div>
+  </section>
+
+  <section class="cartao" aria-labelledby="t-base">
+    <div class="linha">
+      <h2 id="t-base">Base de dados</h2>
+      <div class="botoes">
+        <button id="escolher" type="button">Verificar arquivo</button>
+        <button id="baixar" type="button" hidden>Baixar painel com as escalas novas</button>
+        <input id="arquivo" type="file" accept=".xlsb,.html,.htm" hidden>
+      </div>
+    </div>
+    <p class="nota">Escolha a planilha .xlsb ou o HTML offline do painel. O arquivo é lido neste computador e não é enviado a lugar nenhum.</p>
+    <p id="base-aviso" role="status" hidden></p>
+    <div id="base"></div>
+  </section>
+
+  <section class="cartao" id="permissao" hidden>
+    <h2>Falta liberar o botão dentro do painel</h2>
+    <p>Em <b>chrome://extensions</b>, abra os detalhes de “Escalas de embarque” e ligue <b>Permitir acesso a URLs de arquivo</b>. Sem isso, use “Verificar arquivo” e baixe o painel com as escalas novas.</p>
+  </section>
+</main>
+<script type="module" src="tela.js"></script>
+</body>
+</html>
