@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Escalas de embarque",
   "short_name": "Escalas",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Atualiza as escalas do painel de riscos direto dos sites dos terminais e armadores e verifica a base de dados.",
   "minimum_chrome_version": "116",
   "permissions": ["scripting", "storage"],
@@ -18,7 +18,7 @@
   "action": { "default_title": "Escalas de embarque" },
   "icons": { "16": "icones/16.png", "48": "icones/48.png", "128": "icones/128.png" },
   "content_scripts": [
-    { "matches": ["file:///*Riscos*embarque*offline*.html"], "js": ["ponte/aplicar.js"], "world": "MAIN", "run_at": "document_idle" },
-    { "matches": ["file:///*Riscos*embarque*offline*.html"], "js": ["ponte/botao.js"], "run_at": "document_idle" }
+    { "matches": ["file:///*Painel*Exporta*.html", "file:///*Riscos*embarque*offline*.html"], "js": ["ponte/aplicar.js"], "world": "MAIN", "run_at": "document_idle" },
+    { "matches": ["file:///*Painel*Exporta*.html", "file:///*Riscos*embarque*offline*.html"], "js": ["ponte/botao.js"], "run_at": "document_idle" }
   ]
 }
