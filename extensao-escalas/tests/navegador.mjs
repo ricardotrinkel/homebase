@@ -24,16 +24,26 @@ const servidor = createServer({ key: readFileSync(join(pasta, 'chave.pem')), cer
 });
 await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
 const nav = await chromium.launchPersistentContext(join(pasta, 'perfil'), {
+  // Sem UTF-8 no ambiente, o Chromium não abre arquivos com acento no nome.
+  env: { ...process.env, LC_ALL: 'C.UTF-8' },
   channel: 'chromium', headless: true, ignoreHTTPSErrors: true, viewport: { width: 1180, height: 1000 },
   args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`, '--no-proxy-server', '--ignore-certificate-errors', `--host-resolver-rules=MAP * 127.0.0.1:${servidor.address().port}`],
 });
 try {
   const sw = nav.serviceWorkers()[0] || await nav.waitForEvent('serviceworker'), id = new URL(sw.url()).host;
 
-  const arquivo = join(pasta, 'Riscos de embarque offline 2026-01-01.html');
+  const arquivo = join(pasta, 'Painel Exportação 2026-01-01.html');
   writeFileSync(arquivo, painelFicticio(30));
   const painel = await nav.newPage();
   await painel.goto(pathToFileURL(arquivo).href);
+  // O Mac pode gravar o acento decomposto, e os arquivos com o nome antigo continuam valendo.
+  for (const nome of ['Painel Exportação 2026-01-02.html'.normalize('NFD'), 'Painel Exportação (1).html', 'Riscos de embarque offline 2026-01-01.html']) {
+    const outro = join(pasta, nome), aba = await nav.newPage();
+    writeFileSync(outro, painelFicticio(30));
+    await aba.goto(pathToFileURL(outro).href);
+    await aba.getByRole('button', { name: 'Atualizar direto dos sites' }).waitFor({ timeout: 5000 });
+    await aba.close();
+  }
   await painel.getByRole('button', { name: 'Atualizar direto dos sites' }).click();
   await painel.getByText(/Lendo os sites: [1-9]/).waitFor({ timeout: 60000 });
   await painel.getByText(/Escalas atualizadas em/).waitFor({ timeout: 240000 });

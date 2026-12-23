@@ -15,7 +15,7 @@ Se o passo 2 ou 3 estiver bloqueado, a política da empresa não permite extens�
 
 ## Usar
 
-**No painel offline.** Gere o arquivo no painel (**Gerar HTML offline**) e abra-o no Chrome. O nome precisa continuar no formato `Riscos de embarque offline….html`.
+**No painel offline.** Gere o arquivo no painel (**Gerar HTML offline**) e abra-o no Chrome. O nome precisa continuar no formato `Painel Exportação….html`. Arquivos antigos, `Riscos de embarque offline….html`, também funcionam.
 
 - **Atualizar direto dos sites:** abre uma janela, lê os sites um a um, fecha a janela e recalcula os riscos. Não feche nem minimize essa janela durante a leitura.
 - **Verificar base e sites:** confere as cargas do painel e abre a tela da extensão.
